@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Eventer.Api/Eventer.Api.csproj" />
+  <Project Path="Eventer.Data/Eventer.Data.csproj" />
+</Solution>
