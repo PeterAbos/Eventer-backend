@@ -18,5 +18,11 @@ public static class Router
         api.MapGet("/users", async (AppDbContext db) =>
             Results.Ok(await db.Users.Select(u => new { u.Id, u.Name }).ToListAsync()))
             .WithTags("Users");
+
+        api.MapGet("/events", EventsEndpoints.Search).WithTags("Events");
+        api.MapGet("/events/{id:int}", EventsEndpoints.GetById).WithTags("Events");
+        api.MapPost("/events", EventsEndpoints.Create).WithTags("Events");
+        api.MapPut("/events/{id:int}", EventsEndpoints.Update).WithTags("Events");
+        api.MapDelete("/events/{id:int}", EventsEndpoints.Delete).WithTags("Events");
     }
 }

@@ -39,6 +39,7 @@ builder.Services
 builder.Services.AddAuthorization();
 
 builder.Services.AddSingleton<TokenService>();
+builder.Services.AddScoped<PermissionService>();
 
 // --- CORS (React dev szerver; az asztali kliensnek nem kell) ---
 builder.Services.AddCors(options =>
