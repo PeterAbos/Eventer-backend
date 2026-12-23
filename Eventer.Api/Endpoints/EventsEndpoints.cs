@@ -15,7 +15,7 @@ public static class EventsEndpoints
         e.StartDate, e.EndDate, e.MaxParticipants, e.NeedToApply, e.Status);
 
     // Azok az események, amiket a felhasználó láthat
-    private static IQueryable<Event> VisibleTo(AppDbContext db, int userId) =>
+    internal static IQueryable<Event> VisibleTo(AppDbContext db, int userId) =>
         db.Events.Where(e =>
             e.Status == "public"
             || e.CreatedBy == userId

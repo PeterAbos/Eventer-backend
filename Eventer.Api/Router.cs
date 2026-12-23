@@ -30,5 +30,11 @@ public static class Router
         api.MapGet("/events/{id:int}/users", AttendanceEndpoints.List).WithTags("Attendance");
         api.MapGet("/events/{id:int}/user/{userId:int}", AttendanceEndpoints.GetState).WithTags("Attendance");
         api.MapPut("/events/{id:int}/user/{userId:int}", AttendanceEndpoints.SetStatus).WithTags("Attendance");
+
+        api.MapGet("/events/{id:int}/programs", ProgramsEndpoints.GetByEvent).WithTags("Programs");
+        api.MapGet("/programs/{id:int}", ProgramsEndpoints.GetById).WithTags("Programs");
+        api.MapPost("/programs", ProgramsEndpoints.Create).WithTags("Programs");
+        api.MapPut("/programs/{id:int}", ProgramsEndpoints.Update).WithTags("Programs");
+        api.MapDelete("/programs/{id:int}", ProgramsEndpoints.Delete).WithTags("Programs");
     }
 }
