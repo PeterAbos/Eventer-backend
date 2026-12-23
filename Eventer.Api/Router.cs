@@ -24,5 +24,11 @@ public static class Router
         api.MapPost("/events", EventsEndpoints.Create).WithTags("Events");
         api.MapPut("/events/{id:int}", EventsEndpoints.Update).WithTags("Events");
         api.MapDelete("/events/{id:int}", EventsEndpoints.Delete).WithTags("Events");
+
+        api.MapPost("/events/{id:int}/user/{userId:int}", AttendanceEndpoints.Add).WithTags("Attendance");
+        api.MapDelete("/events/{id:int}/user/{userId:int}", AttendanceEndpoints.Remove).WithTags("Attendance");
+        api.MapGet("/events/{id:int}/users", AttendanceEndpoints.List).WithTags("Attendance");
+        api.MapGet("/events/{id:int}/user/{userId:int}", AttendanceEndpoints.GetState).WithTags("Attendance");
+        api.MapPut("/events/{id:int}/user/{userId:int}", AttendanceEndpoints.SetStatus).WithTags("Attendance");
     }
 }
